@@ -31,6 +31,7 @@ export const copy = {
       "de foraj."
     ],
     "heroContext": "Foraj / Fundații speciale",
+    "heroTilt": "Mișcare la înclinare",
     "heroIntro": "Troubleshoot, reparații și consultanță pentru utilaje de foraj și lucrări de fundații speciale.",
     "explore": "Explorează serviciile",
     "seeServices": "Vezi serviciile",
@@ -165,6 +166,7 @@ export const copy = {
       "equipment."
     ],
     "heroContext": "Drilling / Special foundations",
+    "heroTilt": "Tilt motion",
     "heroIntro": "Diagnostics, repairs and technical consulting for drilling equipment and special foundation work.",
     "explore": "Explore our services",
     "seeServices": "See services",
@@ -299,6 +301,7 @@ export const copy = {
       "de perforación."
     ],
     "heroContext": "Perforación / Cimentaciones especiales",
+    "heroTilt": "Movimiento al inclinar",
     "heroIntro": "Diagnóstico, reparaciones y consultoría técnica para equipos de perforación y trabajos de cimentación especial.",
     "explore": "Explora los servicios",
     "seeServices": "Ver servicios",

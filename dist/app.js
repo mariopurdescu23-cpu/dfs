@@ -8,6 +8,7 @@ const requestTitle = document.querySelector('#request-title');
 const messageLabel = form.querySelector('[for="message"]');
 const requestGuide = dialog.querySelector('.request-guide');
 const feedbackGuide = dialog.querySelector('.feedback-guide');
+const phoneOptional = form.querySelector('#phone-optional');
 const fallbackLink = document.querySelector('#email-fallback');
 const formStatus = document.querySelector('#form-status');
 const fallbackAddress = fallbackLink.getAttribute('href');
@@ -21,6 +22,8 @@ function openRequest(trigger) {
   serviceLabel.hidden = feedback;
   categoryField.value = trigger.dataset.category || 'Consultanță';
   categoryGroup.hidden = feedback;
+  form.elements.phone.required = !feedback;
+  phoneOptional.hidden = !feedback;
   requestGuide.hidden = feedback;
   feedbackGuide.hidden = !feedback;
   requestTitle.textContent = feedback ? requestTitle.dataset.feedbackTitle : requestTitle.dataset.requestTitle;
@@ -77,7 +80,6 @@ form.addEventListener('input', () => {
 const header = document.querySelector('.site-header');
 const menuToggle = header.querySelector('.menu-toggle');
 const menu = document.querySelector('#mobile-menu');
-const menuFirstLink = menu.querySelector('.mobile-nav a');
 const pageContent = document.querySelectorAll('.skip-link, main, .site-footer');
 const languageSwitch = header.querySelector('.language-switch');
 const languageToggle = languageSwitch.querySelector('.language-trigger');
@@ -97,7 +99,7 @@ function setMenu(open, restoreFocus = false) {
   menuToggle.setAttribute('aria-label', open ? menuToggle.dataset.closeLabel : menuToggle.dataset.openLabel);
   if (open) {
     menu.scrollTop = 0;
-    menuFirstLink.focus({ preventScroll: true });
+    menu.focus({ preventScroll: true });
   }
 }
 
@@ -115,7 +117,7 @@ menuToggle.addEventListener('click', () => {
 });
 
 menu.addEventListener('click', (event) => {
-  if (event.target.closest('a')) setMenu(false);
+  if (event.target.closest('a')) setMenu(false, true);
 });
 
 document.addEventListener('keydown', (event) => {

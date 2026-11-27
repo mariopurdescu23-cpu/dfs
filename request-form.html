@@ -40,8 +40,8 @@
             <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
           </div>
           <div>
-            <label for="phone">{{phone}} <span>({{optional}})</span></label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+            <label for="phone">{{phone}} <span id="phone-optional" hidden>({{optional}})</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" pattern=".*[0-9].*" required>
           </div>
           <div class="form-wide">
             <label for="message" data-request-message="{{message}}" data-feedback-message="{{feedbackMessage}}">{{message}}</label>

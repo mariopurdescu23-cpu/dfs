@@ -79,7 +79,7 @@ function header(ctx) {
 
 function mobileMenu(ctx) {
   const { t } = ctx;
-  return `<div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+  return `<div class="mobile-menu" id="mobile-menu" tabindex="-1" aria-hidden="true" inert>
   <div class="mobile-menu-content">
     <nav id="mobile-nav" class="mobile-nav" aria-label="${t.primaryNav}">${navigation(ctx, true)}</nav>
     <div class="mobile-menu-actions">
@@ -187,6 +187,7 @@ function hero(ctx) {
   return `<section class="hero layout" id="home" aria-labelledby="hero-title">
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="hero-equipment" aria-hidden="true"><img src="${base}assets/utilaj-hero.webp" width="900" height="1200" alt="" fetchpriority="high"></div>
+  <button type="button" class="hero-tilt" aria-label="${t.heroTilt}" title="${t.heroTilt}" aria-pressed="false" hidden><span aria-hidden="true"></span></button>
   <div class="hero-context"><p>Deep Foundation Services</p><p>${t.heroContext}</p></div>
   <h1 class="hero-title" id="hero-title">
     <span class="hero-line"><span>${t.hero[0]}</span></span>

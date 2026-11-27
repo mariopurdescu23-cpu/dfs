@@ -83,7 +83,19 @@ if (hero && window.gsap) {
     x: window.gsap.quickTo(line, 'x', { duration: 1.2, ease: 'power2.out' }),
     y: window.gsap.quickTo(line, 'y', { duration: 1.2, ease: 'power2.out' }),
   }));
+  const mobileMotion = matchMedia('(pointer: coarse) and (hover: none) and (prefers-reduced-motion: no-preference)');
+  const tiltButton = hero.querySelector('.hero-tilt');
+  const tiltImage = equipment.querySelector('img');
+  const tiltX = window.gsap.quickTo(tiltImage, 'x', { duration: .55, ease: 'power2.out' });
+  const tiltY = window.gsap.quickTo(tiltImage, 'y', { duration: .55, ease: 'power2.out' });
+  const tiltSupported = window.isSecureContext && Boolean(window.DeviceOrientationEvent);
+  const needsPermission = tiltSupported && typeof DeviceOrientationEvent.requestPermission === 'function';
   let heroVisible = false;
+  let tiltAllowed = !needsPermission;
+  let tiltEnabled = !needsPermission;
+  let requestingTilt = false;
+  let trackingTilt = false;
+  let neutralTilt;
 
   function centerHero() {
     xEquipment(0);
@@ -99,9 +111,63 @@ if (hero && window.gsap) {
     return Math.max(-.42, Math.min(.42, value / extent - .5));
   }
 
+  function tiltDelta(value, origin) {
+    return ((value - origin + 540) % 360) - 180;
+  }
+
+  function followTilt({ beta, gamma }) {
+    if (!Number.isFinite(beta) || !Number.isFinite(gamma)) return;
+    const angle = screen.orientation?.angle ?? window.orientation ?? 0;
+    if (!neutralTilt || neutralTilt.angle !== angle) neutralTilt = { beta, gamma, angle };
+    const pitch = tiltDelta(beta, neutralTilt.beta);
+    const roll = tiltDelta(gamma, neutralTilt.gamma);
+    const radians = angle * Math.PI / 180;
+    const horizontal = roll * Math.cos(radians) + pitch * Math.sin(radians);
+    const vertical = pitch * Math.cos(radians) - roll * Math.sin(radians);
+    tiltX(Math.max(-9, Math.min(9, horizontal * .45)));
+    tiltY(Math.max(-7, Math.min(7, vertical * .35)));
+  }
+
+  function syncTilt() {
+    const available = tiltSupported && mobileMotion.matches;
+    tiltButton.hidden = !available || !needsPermission;
+    const shouldTrack = available && heroVisible && tiltEnabled;
+    if (trackingTilt === shouldTrack) return;
+    trackingTilt = shouldTrack;
+    if (trackingTilt) {
+      window.addEventListener('deviceorientation', followTilt, { passive: true });
+    } else {
+      window.removeEventListener('deviceorientation', followTilt);
+      neutralTilt = null;
+      tiltX(0);
+      tiltY(0);
+    }
+  }
+
+  tiltButton.addEventListener('click', async () => {
+    if (!needsPermission || requestingTilt) return;
+    if (!tiltAllowed) {
+      requestingTilt = true;
+      try {
+        tiltAllowed = (await DeviceOrientationEvent.requestPermission()) === 'granted';
+      } catch {
+        tiltAllowed = false;
+      } finally {
+        requestingTilt = false;
+      }
+      if (!tiltAllowed) return;
+    }
+    tiltEnabled = !tiltEnabled;
+    tiltButton.setAttribute('aria-pressed', String(tiltEnabled));
+    syncTilt();
+  });
+  mobileMotion.addEventListener('change', syncTilt);
+  syncTilt();
+
   new IntersectionObserver(([entry]) => {
     heroVisible = entry.isIntersecting;
     if (!heroVisible) centerHero();
+    syncTilt();
   }).observe(hero);
 
   // Track across the fixed header and viewport gutters, where leaving the hero element is normal.
