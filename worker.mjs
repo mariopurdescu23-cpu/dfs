@@ -39,9 +39,9 @@ function requestEmailHtml(data) {
   return `<!doctype html><html lang="ro"><body style="margin:0;padding:24px 10px;background:#eef3f9;font-family:Arial,Helvetica,sans-serif;color:#18283f">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;margin:0 auto;border:1px solid #dfe7f1;border-radius:14px;overflow:hidden;background:#ffffff">
     <tr><td height="6" style="background:#175bfb;font-size:0;line-height:0">&nbsp;</td></tr>
-    <tr><td style="padding:25px 32px 24px;background-color:#0b2343;background-image:radial-gradient(ellipse at 90% 100%,#174c87 0%,#0e2f59 36%,#071b35 76%);color:#ffffff">
+    <tr><td style="padding:15px 32px 12px;background-color:#0b2343;background-image:radial-gradient(ellipse at 90% 100%,#174c87 0%,#0e2f59 36%,#071b35 76%);color:#ffffff">
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
-        <tr><td colspan="2" style="padding-bottom:20px">
+        <tr><td colspan="2" style="padding-bottom:8px">
           <table role="presentation" cellspacing="0" cellpadding="0"><tr>
             <td><img src="cid:dfs-logo" width="75" alt="DFS" style="display:block;width:75px;height:auto;border:0"></td>
             <td style="padding-left:12px;color:#e9f2ff;font-size:13px;line-height:1.2">Deep Foundation<br>Services</td>
@@ -49,11 +49,11 @@ function requestEmailHtml(data) {
         </td></tr>
         <tr>
           <td width="66%" valign="middle" style="padding-right:10px">
-            <p style="margin:0 0 7px;color:#c5ddff;font-size:11px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase">Contact DFS</p>
+            <p style="margin:0 0 5px;color:#c5ddff;font-size:11px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase">Contact DFS</p>
             <h1 style="margin:0;color:#ffffff;font-size:32px;line-height:1.08">Solicitare nouă</h1>
-            <p style="margin:12px 0 0;color:#d3e2f5;font-size:14px;line-height:1.6">A fost trimisă o solicitare prin formularul DFS.</p>
+            <p style="margin:7px 0 0;color:#d3e2f5;font-size:14px;line-height:1.6">A fost trimisă o solicitare prin formularul DFS.</p>
           </td>
-          <td width="34%" height="155" valign="bottom" align="right" style="height:155px;overflow:hidden"><img src="cid:dfs-rig" width="170" height="185" alt="" style="display:block;width:170px;max-width:100%;height:185px;object-fit:cover;object-position:center 24%;border:0;opacity:.2"></td>
+          <td width="34%" height="100" valign="bottom" align="right" style="height:100px;overflow:hidden"><img src="cid:dfs-rig" width="170" height="185" alt="" style="display:block;width:170px;max-width:100%;height:185px;object-fit:cover;object-position:center 24%;border:0;opacity:.2"></td>
         </tr>
       </table>
     </td></tr>
