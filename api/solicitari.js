@@ -90,6 +90,7 @@ export default async function handler(request, response) {
   const smtpHost = process.env.ZOHO_SMTP_HOST;
   const smtpUser = process.env.ZOHO_SMTP_USER;
   const smtpPass = process.env.ZOHO_SMTP_PASS;
+  const smtpFrom = process.env.ZOHO_FROM_EMAIL || smtpUser;
   const smtpPort = Number(process.env.ZOHO_SMTP_PORT || 465);
   if (!smtpHost || !smtpUser || !smtpPass || ![465, 587].includes(smtpPort)) {
     return response.status(503).json({ error: 'email_unconfigured' });
@@ -122,7 +123,7 @@ export default async function handler(request, response) {
       socketTimeout: 10000,
     });
     await transporter.sendMail({
-      from: { name: 'Deep Foundation Services', address: smtpUser },
+      from: { name: 'Deep Foundation Services', address: smtpFrom },
       to: destination,
       replyTo: data.email,
       subject: `Solicitare nouă DFS — ${data.category}`,
