@@ -3,7 +3,7 @@ import { copy, locales } from './locales.mjs';
 import { servicesFor } from './service-translations.mjs';
 
 const form = await readFile(new URL('./request-form.html', import.meta.url), 'utf8');
-export const contactEmail = 'info@dfs.ro';
+export const contactEmail = 'info@dfs.com.ro';
 const company = 'DFS — Deep Foundation Services';
 const languages = Object.keys(locales);
 const menu = ['home', 'services', 'about', 'contact'];
