@@ -1,0 +1,9 @@
+{
+  "name": "site-dfs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:static": "node build.mjs --static"
+  }
+}

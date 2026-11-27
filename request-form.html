@@ -1,0 +1,62 @@
+  <dialog id="request-dialog" aria-labelledby="request-title">
+    <button type="button" class="close-dialog" aria-label="{{closeForm}}">×</button>
+    <div class="dialog-inner">
+      <div class="dialog-summary">
+        <div class="request-brand">
+          <img src="{{logoAsset}}" width="450" height="183" alt="DFS" loading="lazy">
+          <p>Deep Foundation<br>Services</p>
+        </div>
+        <div class="request-copy">
+          <h2 id="request-title" tabindex="-1" data-request-title="{{formTitle}}" data-feedback-title="{{feedback}}">{{formTitle}}</h2>
+          <p class="request-guide">{{formGuide}}</p>
+          <p class="feedback-guide" hidden>{{feedbackGuide}}</p>
+        </div>
+        <a class="request-email" href="mailto:{{contactEmail}}">{{contactEmail}}</a>
+      </div>
+      <form id="request-form" data-contact="{{contactKicker}}" data-subject="{{subject}}" data-email-ready="{{emailReady}}">
+        <div class="request-form-header">
+          <p id="request-service">{{contactKicker}}</p>
+          <p class="dialog-intro">{{formIntro}}</p>
+        </div>
+        <div class="form-grid">
+          <div class="form-wide" id="request-category-field">
+            <label for="category">{{category}}</label>
+            <select id="category" name="category" required>
+              <option value="Asistență tehnică">{{categoryTechnical}}</option>
+              <option value="Diagnoză">{{categoryDiagnostic}}</option>
+              <option value="Consultanță">{{categoryConsulting}}</option>
+            </select>
+          </div>
+          <div>
+            <label for="fullname">{{fullName}}</label>
+            <input id="fullname" name="name" autocomplete="name" maxlength="100" required>
+          </div>
+          <div>
+            <label for="company">{{company}} <span>({{optional}})</span></label>
+            <input id="company" name="company" autocomplete="organization" maxlength="150">
+          </div>
+          <div>
+            <label for="email">{{email}}</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          </div>
+          <div>
+            <label for="phone">{{phone}} <span>({{optional}})</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+          </div>
+          <div class="form-wide">
+            <label for="message" data-request-message="{{message}}" data-feedback-message="{{feedbackMessage}}">{{message}}</label>
+            <textarea id="message" name="message" rows="3" maxlength="2000" required></textarea>
+          </div>
+        </div>
+        <div class="form-trap" aria-hidden="true">
+          <label for="website">{{leaveEmpty}}</label>
+          <input id="website" name="website" tabindex="-1" autocomplete="off" maxlength="200">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="button button-primary">{{submit}}</button>
+          <a class="email-fallback" id="email-fallback" href="mailto:{{contactEmail}}" hidden>{{emailFallback}}</a>
+        </div>
+        <p class="form-status" id="form-status" role="status" hidden></p>
+      </form>
+    </div>
+  </dialog>
