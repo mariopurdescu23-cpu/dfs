@@ -356,6 +356,206 @@ const translations = {
         ]
       ]
     ]
+  },
+  "it": {
+    "asistenta-tehnica": [
+      "assistenza-tecnica",
+      "Assistenza tecnica",
+      "Riparazioni di perforatrici, dalla manutenzione ordinaria alle revisioni complete.",
+      "Interventi tecnici su perforatrici e attrezzature impiegate nelle fondazioni speciali.",
+      "Illustrazione di due meccanici al lavoro sul vano idraulico di una perforatrice",
+      [
+        ["Manutenzione ordinaria", "Controlli e interventi per l’usura e i problemi che emergono durante l’uso."],
+        ["Riparazioni", "Interventi sui gruppi e sui componenti che influiscono sul funzionamento della macchina."],
+        ["Revisioni complete", "Valutazione della macchina e definizione degli interventi necessari per una revisione approfondita."],
+        ["Identificazione dei ricambi", "Individuazione dei componenti e dei ricambi necessari alla riparazione."]
+      ]
+    ],
+    "diagnoza": [
+      "diagnostica",
+      "Diagnostica",
+      "Individuazione di guasti elettrici, elettronici, idraulici e meccanici.",
+      "Individuiamo la causa del guasto a partire dai sintomi riscontrati durante l’uso della macchina.",
+      "Immagine di un tecnico che ripara il quadro elettrico di una perforatrice",
+      [
+        ["Impianti elettrici", "Controllo dell’alimentazione, dei collegamenti e dei circuiti interessati."],
+        ["Sistemi elettronici", "Analisi degli errori, dei segnali e dei componenti di comando."],
+        ["Impianti idraulici", "Controllo dei circuiti e dei componenti che possono causare cali di pressione o movimenti irregolari."],
+        ["Sistemi meccanici", "Valutazione dell’usura, dei giochi meccanici e dei componenti che possono generare vibrazioni o rumori."]
+      ]
+    ],
+    "punere-in-functiune": [
+      "messa-in-servizio",
+      "Messa in servizio",
+      "Montaggio, installazione e messa in servizio dei macchinari.",
+      "Per le macchine nuove, trasferite o reinstallate, definiamo insieme i passaggi necessari prima dell’avvio dei lavori.",
+      "Illustrazione di due tecnici che controllano una perforatrice dopo il montaggio",
+      [
+        ["Montaggio", "Assemblaggio dei gruppi e preparazione all’installazione."],
+        ["Installazione", "Collegamento e verifica dei sistemi necessari al funzionamento."],
+        ["Prove di funzionamento", "Controlli durante l’avviamento e le prove operative."]
+      ]
+    ],
+    "consultanta-tehnica": [
+      "consulenza-tecnica",
+      "Consulenza tecnica",
+      "Assistenza in cantiere, verifiche tecniche e prove di accettazione.",
+      "Ti aiutiamo a valutare lo stato della macchina e a prendere decisioni sul collaudo o sull’impiego in cantiere.",
+      "Illustrazione di due ingegneri che consultano una planimetria in cantiere",
+      [
+        ["Assistenza in cantiere", "Confronto e controlli sul posto in base alla macchina e alla fase del progetto."],
+        ["Verifiche tecniche", "Valutazione dello stato della macchina e dei problemi osservati durante l’uso."],
+        ["Prove di accettazione", "Assistenza durante le verifiche e le prove di accettazione del macchinario."]
+      ]
+    ],
+    "piese-de-schimb": [
+      "ricambi",
+      "Ricambi",
+      "Fornitura di componenti, attrezzature e ricambi per macchinari.",
+      "Per facilitare l’identificazione del ricambio, invia il modello, il numero di serie, il codice del componente o una foto.",
+      "Illustrazione di componenti idraulici e ricambi meccanici su uno scaffale d’officina",
+      [
+        ["Identificazione", "Verifica dei codici, dei numeri di serie e delle informazioni disponibili sul componente."],
+        ["Compatibilità", "Controllo di modello, versione e configurazione della macchina."],
+        ["Fornitura", "Verifica della disponibilità dei componenti e delle opzioni di approvvigionamento."]
+      ]
+    ],
+    "intermediere-comerciala": [
+      "intermediazione-macchinari",
+      "Intermediazione di macchinari",
+      "Intermediazione per l’acquisto e la vendita di macchinari industriali.",
+      "Ti aiutiamo ad acquistare o vendere macchinari industriali tenendo conto delle specifiche e dello stato dell’attrezzatura.",
+      "Illustrazione di due persone che esaminano il telaio di una perforatrice usata",
+      [
+        ["Acquisto", "Definizione del tipo di macchina e dei requisiti di utilizzo."],
+        ["Vendita", "Presentazione della macchina sulla base delle specifiche tecniche e dello stato dichiarato."],
+        ["Valutazione tecnica", "Definizione dei controlli utili da effettuare prima di decidere."]
+      ]
+    ],
+    "foraje": [
+      "perforazioni",
+      "Perforazioni",
+      "Esecuzione di lavori di perforazione e fondazione.",
+      "Per richiedere un intervento, indica l’ubicazione del cantiere, il tipo di fondazione e la documentazione tecnica disponibile.",
+      "Illustrazione di una perforatrice cingolata che esegue un foro per un palo di fondazione",
+      [
+        ["Lavori di perforazione", "Esaminiamo i requisiti di esecuzione sulla base dei documenti di progetto."],
+        ["Fondazioni", "Chiariamo il tipo di intervento e le informazioni disponibili sul cantiere."],
+        ["Condizioni di cantiere", "Valutiamo l’accesso e la fase del progetto per stabilire quali lavori sono realizzabili."]
+      ]
+    ],
+    "inchiriere-utilaje": [
+      "noleggio-macchinari",
+      "Noleggio di macchinari",
+      "Noleggio di perforatrici e attrezzature da cantiere.",
+      "Indica il tipo di lavoro, l’ubicazione del cantiere e il periodo in cui ti serve la macchina.",
+      "Illustrazione di una perforatrice cingolata su un rimorchio ribassato",
+      [
+        ["Perforatrici", "Definiamo le caratteristiche della macchina in base ai lavori previsti."],
+        ["Attrezzature da cantiere", "Verifichiamo quali attrezzature occorrono per l’uso previsto."],
+        ["Periodo e disponibilità", "Chiariamo le date e le condizioni di lavoro prima di confermare la disponibilità."]
+      ]
+    ]
+  },
+  "fr": {
+    "asistenta-tehnica": [
+      "assistance-technique",
+      "Assistance technique",
+      "Réparation des engins de forage, de l’entretien courant à la révision complète.",
+      "Interventions techniques sur les foreuses et les équipements employés pour les fondations spéciales.",
+      "Illustration de deux mécaniciens travaillant sur le compartiment hydraulique d’une foreuse",
+      [
+        ["Entretien courant", "Contrôles et interventions liés à l’usure et aux problèmes constatés en cours d’utilisation."],
+        ["Réparations", "Interventions sur les ensembles et les composants qui influent sur le fonctionnement de l’engin."],
+        ["Révisions complètes", "Évaluation de l’engin et définition des travaux nécessaires à une révision approfondie."],
+        ["Identification des pièces", "Identification des composants et des pièces nécessaires à la réparation."]
+      ]
+    ],
+    "diagnoza": [
+      "diagnostic",
+      "Diagnostic",
+      "Identification des pannes électriques, électroniques, hydrauliques et mécaniques.",
+      "Nous recherchons la cause d’une panne à partir des symptômes observés en fonctionnement.",
+      "Image d’un technicien réparant l’armoire électrique d’une foreuse",
+      [
+        ["Systèmes électriques", "Contrôle de l’alimentation, des connexions et des circuits concernés."],
+        ["Systèmes électroniques", "Analyse des défauts, des signaux et des composants de commande."],
+        ["Systèmes hydrauliques", "Contrôle des circuits et composants susceptibles de provoquer des pertes de pression ou des mouvements irréguliers."],
+        ["Systèmes mécaniques", "Évaluation de l’usure, des jeux mécaniques et des composants susceptibles de générer des vibrations ou du bruit."]
+      ]
+    ],
+    "punere-in-functiune": [
+      "mise-en-service",
+      "Mise en service",
+      "Montage, installation et mise en service du matériel.",
+      "Pour les engins neufs, déplacés ou réinstallés, nous précisons ensemble les étapes nécessaires avant le début des travaux.",
+      "Illustration de deux techniciens contrôlant une foreuse après son montage",
+      [
+        ["Montage", "Assemblage et préparation des éléments en vue de l’installation."],
+        ["Installation", "Raccordement et contrôle des systèmes nécessaires au fonctionnement."],
+        ["Essais de fonctionnement", "Vérifications pendant le démarrage et les essais en fonctionnement."]
+      ]
+    ],
+    "consultanta-tehnica": [
+      "conseil-technique",
+      "Conseil technique",
+      "Assistance sur chantier, contrôles techniques et essais de réception.",
+      "Nous vous aidons à évaluer l’état d’un engin, à préparer sa réception ou à décider de son utilisation sur chantier.",
+      "Illustration de deux ingénieurs consultant un plan sur le chantier",
+      [
+        ["Assistance sur chantier", "Échanges et vérifications sur place selon l’engin et l’avancement du projet."],
+        ["Contrôles techniques", "Évaluation de l’état de l’engin et examen des problèmes constatés pendant son utilisation."],
+        ["Essais de réception", "Assistance lors des contrôles et des essais de réception du matériel."]
+      ]
+    ],
+    "piese-de-schimb": [
+      "pieces-detachees",
+      "Pièces détachées",
+      "Fourniture de composants, de matériel et de pièces de rechange pour les engins.",
+      "Pour identifier une pièce, envoyez le modèle de l’engin, son numéro de série, la référence de la pièce ou une photo.",
+      "Illustration de composants hydrauliques et de pièces mécaniques sur une étagère d’atelier",
+      [
+        ["Identification", "Vérification des références, des numéros de série et des informations disponibles sur le composant."],
+        ["Compatibilité", "Vérification du modèle, de la version et de la configuration de l’engin."],
+        ["Fourniture", "Vérification de la disponibilité des composants et des possibilités d’approvisionnement."]
+      ]
+    ],
+    "intermediere-comerciala": [
+      "courtage-de-materiel",
+      "Courtage de matériel",
+      "Intermédiation pour l’achat et la vente d’engins industriels.",
+      "Nous vous accompagnons dans l’achat ou la vente de matériel industriel en tenant compte de ses caractéristiques et de son état.",
+      "Illustration de deux personnes examinant le châssis d’une foreuse d’occasion",
+      [
+        ["Achat", "Définition du type d’engin et des exigences d’utilisation."],
+        ["Vente", "Présentation de l’engin à partir de ses caractéristiques techniques et de son état déclaré."],
+        ["Évaluation technique", "Échanges sur les contrôles utiles avant de prendre une décision."]
+      ]
+    ],
+    "foraje": [
+      "forage",
+      "Forage",
+      "Réalisation de travaux de forage et de fondations.",
+      "Pour votre demande, indiquez l’emplacement du chantier, le type de fondations et la documentation technique disponible.",
+      "Illustration d’une foreuse sur chenilles réalisant un forage pour un pieu de fondation",
+      [
+        ["Travaux de forage", "Examen des exigences d’exécution à partir des documents du projet."],
+        ["Fondations", "Précisions sur la nature des travaux et les informations disponibles sur le site."],
+        ["Conditions de chantier", "Prise en compte des conditions d’accès et de l’avancement du projet pour évaluer la faisabilité."]
+      ]
+    ],
+    "inchiriere-utilaje": [
+      "location-de-materiel",
+      "Location de matériel",
+      "Location de foreuses et d’équipements de chantier.",
+      "Indiquez la nature des travaux, l’emplacement du chantier et les dates auxquelles vous avez besoin de l’engin.",
+      "Illustration d’une foreuse sur chenilles transportée sur une remorque surbaissée",
+      [
+        ["Engins de forage", "Définition des caractéristiques de l’engin en fonction des travaux prévus."],
+        ["Équipements de chantier", "Vérification du matériel nécessaire pour l’utilisation prévue."],
+        ["Dates et disponibilité", "Précisions sur la période et les conditions de travail avant confirmation de la disponibilité."]
+      ]
+    ]
   }
 };
 
