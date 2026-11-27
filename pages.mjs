@@ -283,7 +283,7 @@ function catalog(ctx) {
   const { t } = ctx;
   return `<section class="page-intro layout">
   <p class="eyebrow">${t.catalogKicker}</p>
-  <h1>${titleWithAccent([t.catalogTitle, 'DFS.'], true)}</h1>
+  <h1><span class="title-reveal">${escape(t.catalogTitle)}</span> <img class="catalog-title-logo title-reveal" src="${ctx.base}assets/sigla-nav.webp" width="450" height="183" alt="DFS"></h1>
   <p class="intro">${t.siteDescription} ${t.catalogPrompt}</p>
 </section>
 <section class="catalog section-gap" aria-label="${t.catalogLabel}">

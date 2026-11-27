@@ -386,6 +386,7 @@ h3 { font-size: clamp(1.4rem, 2.6vw, 2.4rem); }
 .page-intro, .service-detail, .about-intro { padding-top: clamp(126px, 13vw, 188px); }
 .page-intro { padding-bottom: clamp(60px, 8vw, 105px); }
 .page-intro h1 { font-size: clamp(3.5rem, 10.3vw, 9.5rem); }
+.page-intro h1 .catalog-title-logo { display: inline-block; width: clamp(6.5rem, 15vw, 14rem); height: auto; vertical-align: -.04em; }
 .title-reveal { display: inline-block; max-width: 100%; }
 .page-intro .intro { max-width: 53ch; margin-top: 25px; }
 .catalog { padding-top: clamp(40px, 7vw, 95px); }
