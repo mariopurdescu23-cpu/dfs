@@ -7,7 +7,11 @@ const requestTitle = document.querySelector('#request-title');
 const fallbackLink = document.querySelector('#email-fallback');
 const formStatus = document.querySelector('#form-status');
 const fallbackAddress = fallbackLink.getAttribute('href');
+const submitButton = form.querySelector('[type="submit"]');
 let selectedService = '';
+let pending = false;
+let lastSubmission = '';
+let submissionId = '';
 
 function openRequest(trigger) {
   form.reset();
@@ -42,24 +46,54 @@ function requestText(data, category) {
   ].join('\r\n');
 }
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (pending) return;
   const data = Object.fromEntries(new FormData(form));
   Object.keys(data).forEach((key) => { data[key] = data[key].trim(); });
   data.service = selectedService;
   const category = categoryField.selectedOptions[0].textContent;
   const body = requestText(data, category);
   const subject = form.dataset.subject + ' — ' + category;
+  const payload = JSON.stringify(data);
   fallbackLink.href = `${fallbackAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  fallbackLink.hidden = false;
-  formStatus.textContent = form.dataset.emailReady;
+  fallbackLink.hidden = true;
   formStatus.hidden = false;
-  fallbackLink.click();
+  formStatus.textContent = form.dataset.sending;
+  pending = true;
+  submitButton.disabled = true;
+
+  try {
+    if (location.protocol === 'file:') throw new Error('local');
+    if (payload !== lastSubmission) {
+      lastSubmission = payload;
+      submissionId = crypto.randomUUID();
+    }
+    const response = await fetch('/api/solicitari', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Idempotency-Key': submissionId },
+      body: payload,
+      signal: AbortSignal.timeout(16000),
+    });
+    if (!response.ok || (await response.json()).ok !== true) throw new Error('delivery');
+    lastSubmission = '';
+    form.reset();
+    categoryField.value = data.category;
+    formStatus.textContent = form.dataset.sent;
+  } catch {
+    formStatus.textContent = form.dataset.emailReady;
+    fallbackLink.hidden = false;
+  } finally {
+    pending = false;
+    submitButton.disabled = false;
+  }
 });
 
 form.addEventListener('input', () => {
-  fallbackLink.hidden = true;
-  formStatus.hidden = true;
+  if (!pending) {
+    fallbackLink.hidden = true;
+    formStatus.hidden = true;
+  }
 });
 
 const header = document.querySelector('.site-header');

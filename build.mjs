@@ -14,6 +14,7 @@ const routes = {
   '/assets/sigla-hero.webp': ['assets/sigla-hero.webp', 'image/webp'],
   '/assets/sigla-nav.webp': ['assets/sigla-nav.webp', 'image/webp'],
   '/assets/sigla-dfs.png': ['assets/sigla-dfs.png', 'image/png'],
+  '/assets/email-logo-white.png': ['assets/email-logo-white.png', 'image/png'],
   '/assets/favicon-dfs.png': ['assets/favicon-dfs.png', 'image/png'],
   '/assets/utilaj-hero.webp': ['assets/utilaj-hero.webp', 'image/webp'],
 };

@@ -119,9 +119,11 @@ export const copy = {
     "phone": "Telefon",
     "message": "Detalii despre solicitare",
     "leaveEmpty": "Lasă acest câmp gol",
-    "submit": "Deschide e-mailul",
+    "submit": "Trimite solicitarea",
     "emailFallback": "Deschide mesajul în aplicația de e-mail",
-    "emailReady": "Mesajul este pregătit. Trimite-l din aplicația ta de e-mail.",
+    "emailReady": "Trimiterea online este indisponibilă. Poți încerca din nou sau folosi aplicația de e-mail.",
+    "sending": "Se trimite solicitarea…",
+    "sent": "Solicitarea a fost trimisă. Îți mulțumim!",
     "subject": "Solicitare DFS"
   },
   "en": {
@@ -242,9 +244,11 @@ export const copy = {
     "phone": "Phone",
     "message": "Request details",
     "leaveEmpty": "Leave this field blank",
-    "submit": "Open email app",
+    "submit": "Send request",
     "emailFallback": "Open the message in your email app",
-    "emailReady": "Your message is ready. Send it from your email app.",
+    "emailReady": "Online sending is unavailable. Try again or use your email app.",
+    "sending": "Sending your request…",
+    "sent": "Your request has been sent. Thank you!",
     "subject": "DFS request"
   },
   "es": {
@@ -365,9 +369,11 @@ export const copy = {
     "phone": "Teléfono",
     "message": "Detalles de la solicitud",
     "leaveEmpty": "Deja este campo en blanco",
-    "submit": "Abrir aplicación de correo",
+    "submit": "Enviar solicitud",
     "emailFallback": "Abrir el mensaje en tu aplicación de correo",
-    "emailReady": "Tu mensaje está listo. Envíalo desde tu aplicación de correo.",
+    "emailReady": "El envío en línea no está disponible. Inténtalo de nuevo o usa tu aplicación de correo.",
+    "sending": "Enviando la solicitud…",
+    "sent": "La solicitud se ha enviado. ¡Gracias!",
     "subject": "Solicitud DFS"
   },
   "it": {
@@ -457,9 +463,11 @@ export const copy = {
     "phone": "Telefono",
     "message": "Dettagli della richiesta",
     "leaveEmpty": "Lascia vuoto questo campo",
-    "submit": "Apri l’app di posta",
+    "submit": "Invia richiesta",
     "emailFallback": "Apri il messaggio nell’app di posta",
-    "emailReady": "Il messaggio è pronto. Invialo dalla tua app di posta.",
+    "emailReady": "L’invio online non è disponibile. Riprova o usa la tua app di posta.",
+    "sending": "Invio della richiesta…",
+    "sent": "La richiesta è stata inviata. Grazie!",
     "subject": "Richiesta DFS"
   },
   "fr": {
@@ -549,9 +557,11 @@ export const copy = {
     "phone": "Téléphone",
     "message": "Détails de votre demande",
     "leaveEmpty": "Laisser ce champ vide",
-    "submit": "Ouvrir la messagerie",
+    "submit": "Envoyer la demande",
     "emailFallback": "Ouvrir le message dans votre messagerie",
-    "emailReady": "Votre message est prêt. Envoyez-le depuis votre messagerie.",
+    "emailReady": "L’envoi en ligne est indisponible. Réessayez ou utilisez votre messagerie.",
+    "sending": "Envoi de la demande…",
+    "sent": "Votre demande a été envoyée. Merci !",
     "subject": "Demande DFS"
   }
 };
