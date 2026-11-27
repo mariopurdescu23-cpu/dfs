@@ -122,6 +122,9 @@ export const copy = {
     "submit": "Trimite solicitarea",
     "emailFallback": "Deschide mesajul în aplicația de e-mail",
     "emailReady": "Trimiterea online este indisponibilă. Poți încerca din nou sau folosi aplicația de e-mail.",
+    "emailUnconfigured": "Serviciul de e-mail al site-ului nu este configurat.",
+    "emailDelivery": "Serviciul de e-mail nu a acceptat solicitarea. Încearcă din nou sau folosește aplicația de e-mail.",
+    "localOnly": "Fișierul local nu poate trimite online. Deschide site-ul publicat pentru a folosi formularul.",
     "sending": "Se trimite solicitarea…",
     "sent": "Solicitarea a fost trimisă. Îți mulțumim!",
     "subject": "Solicitare DFS"
@@ -247,6 +250,9 @@ export const copy = {
     "submit": "Send request",
     "emailFallback": "Open the message in your email app",
     "emailReady": "Online sending is unavailable. Try again or use your email app.",
+    "emailUnconfigured": "The website email service is not configured.",
+    "emailDelivery": "The email service did not accept the request. Try again or use your email app.",
+    "localOnly": "A local file cannot send online. Open the published website to use this form.",
     "sending": "Sending your request…",
     "sent": "Your request has been sent. Thank you!",
     "subject": "DFS request"
@@ -372,6 +378,9 @@ export const copy = {
     "submit": "Enviar solicitud",
     "emailFallback": "Abrir el mensaje en tu aplicación de correo",
     "emailReady": "El envío en línea no está disponible. Inténtalo de nuevo o usa tu aplicación de correo.",
+    "emailUnconfigured": "El servicio de correo del sitio no está configurado.",
+    "emailDelivery": "El servicio de correo no aceptó la solicitud. Inténtalo de nuevo o usa tu aplicación de correo.",
+    "localOnly": "Un archivo local no puede enviar en línea. Abre el sitio publicado para usar este formulario.",
     "sending": "Enviando la solicitud…",
     "sent": "La solicitud se ha enviado. ¡Gracias!",
     "subject": "Solicitud DFS"
@@ -466,6 +475,9 @@ export const copy = {
     "submit": "Invia richiesta",
     "emailFallback": "Apri il messaggio nell’app di posta",
     "emailReady": "L’invio online non è disponibile. Riprova o usa la tua app di posta.",
+    "emailUnconfigured": "Il servizio e-mail del sito non è configurato.",
+    "emailDelivery": "Il servizio e-mail non ha accettato la richiesta. Riprova o usa la tua app di posta.",
+    "localOnly": "Un file locale non può inviare online. Apri il sito pubblicato per usare questo modulo.",
     "sending": "Invio della richiesta…",
     "sent": "La richiesta è stata inviata. Grazie!",
     "subject": "Richiesta DFS"
@@ -560,6 +572,9 @@ export const copy = {
     "submit": "Envoyer la demande",
     "emailFallback": "Ouvrir le message dans votre messagerie",
     "emailReady": "L’envoi en ligne est indisponible. Réessayez ou utilisez votre messagerie.",
+    "emailUnconfigured": "Le service e-mail du site n’est pas configuré.",
+    "emailDelivery": "Le service e-mail n’a pas accepté la demande. Réessayez ou utilisez votre messagerie.",
+    "localOnly": "Un fichier local ne peut pas envoyer en ligne. Ouvrez le site publié pour utiliser ce formulaire.",
     "sending": "Envoi de la demande…",
     "sent": "Votre demande a été envoyée. Merci !",
     "subject": "Demande DFS"

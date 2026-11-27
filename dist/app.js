@@ -62,26 +62,33 @@ form.addEventListener('submit', async (event) => {
   formStatus.textContent = form.dataset.sending;
   pending = true;
   submitButton.disabled = true;
+  let failureMessage = form.dataset.emailReady;
 
   try {
-    if (location.protocol === 'file:') throw new Error('local');
+    if (location.protocol === 'file:') {
+      failureMessage = form.dataset.localOnly;
+      throw new Error('local');
+    }
     if (payload !== lastSubmission) {
       lastSubmission = payload;
       submissionId = crypto.randomUUID();
     }
-    const response = await fetch('/api/solicitari', {
+    const response = await fetch('/api/solicitari/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Idempotency-Key': submissionId },
       body: payload,
       signal: AbortSignal.timeout(16000),
     });
-    if (!response.ok || (await response.json()).ok !== true) throw new Error('delivery');
+    const result = await response.json();
+    if (response.status === 503) failureMessage = form.dataset.emailUnconfigured;
+    else if (response.status === 502) failureMessage = form.dataset.emailDelivery;
+    if (!response.ok || result.ok !== true) throw new Error('delivery');
     lastSubmission = '';
     form.reset();
     categoryField.value = data.category;
     formStatus.textContent = form.dataset.sent;
   } catch {
-    formStatus.textContent = form.dataset.emailReady;
+    formStatus.textContent = failureMessage;
     fallbackLink.hidden = false;
   } finally {
     pending = false;
