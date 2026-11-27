@@ -7,9 +7,8 @@
           <p>Deep Foundation<br>Services</p>
         </div>
         <div class="request-copy">
-          <h2 id="request-title" tabindex="-1" autofocus data-request-title="{{formTitle}}" data-feedback-title="{{feedback}}">{{formTitle}}</h2>
-          <p class="request-guide">{{formGuide}}</p>
-          <p class="feedback-guide" hidden>{{feedbackGuide}}</p>
+          <h2 id="request-title" tabindex="-1" autofocus>{{formTitle}}</h2>
+          <p>{{formGuide}}</p>
         </div>
         <a class="request-email" href="mailto:{{contactEmail}}">{{contactEmail}}</a>
       </div>
@@ -19,7 +18,7 @@
           <p class="dialog-intro">{{formIntro}}</p>
         </div>
         <div class="form-grid">
-          <div class="form-wide" id="request-category-field">
+          <div class="form-wide">
             <label for="category">{{category}}</label>
             <select id="category" name="category" required>
               <option value="Asistență tehnică">{{categoryTechnical}}</option>
@@ -40,11 +39,11 @@
             <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
           </div>
           <div>
-            <label for="phone">{{phone}} <span id="phone-optional" hidden>({{optional}})</span></label>
+            <label for="phone">{{phone}}</label>
             <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" pattern=".*[0-9].*" required>
           </div>
           <div class="form-wide">
-            <label for="message" data-request-message="{{message}}" data-feedback-message="{{feedbackMessage}}">{{message}}</label>
+            <label for="message">{{message}}</label>
             <textarea id="message" name="message" rows="3" maxlength="2000" required></textarea>
           </div>
         </div>

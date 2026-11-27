@@ -7,14 +7,12 @@ export const copy = {
       "services": "servicii/",
       "about": "despre/",
       "process": "proces/",
-      "reviews": "testimoniale/",
       "contact": "contact/"
     },
     "nav": {
       "home": "Acasă",
       "services": "Servicii",
       "about": "Despre Noi",
-      "reviews": "Testimoniale",
       "contact": "Contact"
     },
     "language": "Limbă",
@@ -106,14 +104,6 @@ export const copy = {
       "Datele tale de contact"
     ],
     "pickService": "Alege un serviciu",
-    "reviewsHeading": [
-      "Feedback",
-      "din șantier."
-    ],
-    "reviewsIntro": "Exemple demonstrative cu nume și mărturii fictive, ilustrate cu portrete generate.",
-    "reviewSelect": "Vezi exemplul",
-    "reviewsLink": "Vezi testimonialele",
-    "feedback": "Trimite feedback",
     "formTitle": "Solicită o discuție",
     "formGuide": "Indică modelul utilajului sau tipul lucrării, amplasamentul și problema observată.",
     "formIntro": "Completează datele ca să te putem contacta.",
@@ -132,9 +122,7 @@ export const copy = {
     "submit": "Deschide e-mailul",
     "emailFallback": "Deschide mesajul în aplicația de e-mail",
     "emailReady": "Mesajul este pregătit. Trimite-l din aplicația ta de e-mail.",
-    "subject": "Solicitare DFS",
-    "feedbackGuide": "Spune-ne ce serviciu ai folosit și cum a fost experiența ta. Feedbackul ajunge la echipa DFS.",
-    "feedbackMessage": "Experiența ta cu DFS"
+    "subject": "Solicitare DFS"
   },
   "en": {
     "slug": {
@@ -142,14 +130,12 @@ export const copy = {
       "services": "services/",
       "about": "about/",
       "process": "process/",
-      "reviews": "testimonials/",
       "contact": "contact/"
     },
     "nav": {
       "home": "Home",
       "services": "Services",
       "about": "About Us",
-      "reviews": "Testimonials",
       "contact": "Contact"
     },
     "language": "Language",
@@ -241,14 +227,6 @@ export const copy = {
       "Your contact details"
     ],
     "pickService": "Choose a service",
-    "reviewsHeading": [
-      "Feedback",
-      "from the field."
-    ],
-    "reviewsIntro": "Demonstration examples with fictional names and testimonials, illustrated with generated portraits.",
-    "reviewSelect": "View example",
-    "reviewsLink": "See testimonials",
-    "feedback": "Send feedback",
     "formTitle": "Request a discussion",
     "formGuide": "Include the equipment model or work type, the site location and the issue you observed.",
     "formIntro": "Enter your details so we can contact you.",
@@ -267,9 +245,7 @@ export const copy = {
     "submit": "Open email app",
     "emailFallback": "Open the message in your email app",
     "emailReady": "Your message is ready. Send it from your email app.",
-    "subject": "DFS request",
-    "feedbackGuide": "Tell us which service you used and how it went. Your feedback goes to the DFS team.",
-    "feedbackMessage": "Your experience with DFS"
+    "subject": "DFS request"
   },
   "es": {
     "slug": {
@@ -277,14 +253,12 @@ export const copy = {
       "services": "servicios/",
       "about": "sobre-dfs/",
       "process": "proceso/",
-      "reviews": "testimonios/",
       "contact": "contacto/"
     },
     "nav": {
       "home": "Inicio",
       "services": "Servicios",
       "about": "Sobre nosotros",
-      "reviews": "Testimonios",
       "contact": "Contacto"
     },
     "language": "Idioma",
@@ -376,14 +350,6 @@ export const copy = {
       "Tus datos de contacto"
     ],
     "pickService": "Elige un servicio",
-    "reviewsHeading": [
-      "Experiencias",
-      "en obra."
-    ],
-    "reviewsIntro": "Ejemplos ilustrativos con nombres y testimonios ficticios y retratos generados.",
-    "reviewSelect": "Ver ejemplo",
-    "reviewsLink": "Ver testimonios",
-    "feedback": "Enviar comentarios",
     "formTitle": "Solicitar una consulta",
     "formGuide": "Indica el modelo del equipo o el tipo de obra, la ubicación y el problema observado.",
     "formIntro": "Introduce tus datos para que podamos contactarte.",
@@ -402,9 +368,7 @@ export const copy = {
     "submit": "Abrir aplicación de correo",
     "emailFallback": "Abrir el mensaje en tu aplicación de correo",
     "emailReady": "Tu mensaje está listo. Envíalo desde tu aplicación de correo.",
-    "subject": "Solicitud DFS",
-    "feedbackGuide": "Cuéntanos qué servicio utilizaste y cómo fue la experiencia. Tus comentarios llegarán al equipo DFS.",
-    "feedbackMessage": "Tu experiencia con DFS"
+    "subject": "Solicitud DFS"
   },
   "it": {
     "slug": {
@@ -412,14 +376,12 @@ export const copy = {
       "services": "servizi/",
       "about": "chi-siamo/",
       "process": "come-lavoriamo/",
-      "reviews": "testimonianze/",
       "contact": "contatti/"
     },
     "nav": {
       "home": "Home",
       "services": "Servizi",
       "about": "Chi siamo",
-      "reviews": "Testimonianze",
       "contact": "Contatti"
     },
     "language": "Lingua",
@@ -480,11 +442,6 @@ export const copy = {
       "I tuoi recapiti"
     ],
     "pickService": "Scegli un servizio",
-    "reviewsHeading": ["Esperienze", "dal cantiere."],
-    "reviewsIntro": "Esempi dimostrativi con nomi e testimonianze di fantasia, accompagnati da ritratti generati.",
-    "reviewSelect": "Vedi l’esempio",
-    "reviewsLink": "Vedi le testimonianze",
-    "feedback": "Invia un commento",
     "formTitle": "Richiedi un colloquio",
     "formGuide": "Indica il modello della macchina o il tipo di lavoro, la posizione del cantiere e il problema riscontrato.",
     "formIntro": "Inserisci i tuoi recapiti per consentirci di contattarti.",
@@ -503,9 +460,7 @@ export const copy = {
     "submit": "Apri l’app di posta",
     "emailFallback": "Apri il messaggio nell’app di posta",
     "emailReady": "Il messaggio è pronto. Invialo dalla tua app di posta.",
-    "subject": "Richiesta DFS",
-    "feedbackGuide": "Dicci quale servizio hai utilizzato e come ti sei trovato. Il tuo commento arriverà al team DFS.",
-    "feedbackMessage": "La tua esperienza con DFS"
+    "subject": "Richiesta DFS"
   },
   "fr": {
     "slug": {
@@ -513,14 +468,12 @@ export const copy = {
       "services": "services/",
       "about": "a-propos/",
       "process": "notre-methode/",
-      "reviews": "temoignages/",
       "contact": "contact/"
     },
     "nav": {
       "home": "Accueil",
       "services": "Services",
       "about": "À propos",
-      "reviews": "Témoignages",
       "contact": "Contact"
     },
     "language": "Langue",
@@ -581,11 +534,6 @@ export const copy = {
       "Vos coordonnées"
     ],
     "pickService": "Choisir un service",
-    "reviewsHeading": ["Retours", "de chantier."],
-    "reviewsIntro": "Exemples de démonstration avec des noms et des témoignages fictifs, illustrés par des portraits générés.",
-    "reviewSelect": "Voir l’exemple",
-    "reviewsLink": "Voir les témoignages",
-    "feedback": "Donner votre avis",
     "formTitle": "Demander un échange",
     "formGuide": "Précisez le modèle de l’engin ou le type de travaux, l’emplacement du chantier et le problème constaté.",
     "formIntro": "Renseignez vos coordonnées pour que nous puissions vous contacter.",
@@ -604,8 +552,6 @@ export const copy = {
     "submit": "Ouvrir la messagerie",
     "emailFallback": "Ouvrir le message dans votre messagerie",
     "emailReady": "Votre message est prêt. Envoyez-le depuis votre messagerie.",
-    "subject": "Demande DFS",
-    "feedbackGuide": "Dites-nous quel service vous avez utilisé et comment cela s’est passé. Votre avis sera transmis à l’équipe DFS.",
-    "feedbackMessage": "Votre expérience avec DFS"
+    "subject": "Demande DFS"
   }
 };

@@ -1,7 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { copy, locales } from './locales.mjs';
 import { servicesFor } from './service-translations.mjs';
-import { testimonials } from './testimonials.mjs';
 
 const form = await readFile(new URL('./request-form.html', import.meta.url), 'utf8');
 export const contactEmail = 'info@dfs.ro';
@@ -29,12 +28,10 @@ function pageLink(ctx, key, locale = ctx.locale) {
   return ctx.hosted ? '/' + path : ctx.base + path + 'index.html';
 }
 
-function request(ctx, label, classes = '', { service, cursorLabel, feedback = false } = {}) {
-  const name = service ? service.requestName : feedback ? 'Feedback' : '';
-  const serviceLabel = service ? service.title : feedback ? ctx.t.feedback : '';
-  const details = name ? ` data-service="${escape(name)}" data-service-label="${escape(serviceLabel)}" data-category="${escape(service?.category || 'Consultanță')}"` : '';
+function request(label, classes = '', { service, cursorLabel } = {}) {
+  const details = service ? ` data-service="${escape(service.requestName)}" data-service-label="${escape(service.title)}" data-category="${escape(service.category)}"` : '';
   const pointer = cursorLabel ? ` data-cursor-label="${escape(cursorLabel)}" data-fill-press` : '';
-  return `<button class="button ${classes}" type="button" data-request${details}${pointer}${feedback ? ' data-feedback' : ''} aria-haspopup="dialog">${escape(label)}</button>`;
+  return `<button class="button ${classes}" type="button" data-request${details}${pointer} aria-haspopup="dialog">${escape(label)}</button>`;
 }
 
 function brand(ctx, dark = false) {
@@ -71,7 +68,7 @@ function header(ctx) {
   <nav id="principal" class="site-nav" aria-label="${ctx.t.primaryNav}">${navigation(ctx, true)}</nav>
   <div class="header-actions">
     ${languageSwitch(ctx)}
-    ${request(ctx, talk, 'button-primary desktop-request', cursor)}
+    ${request(talk, 'button-primary desktop-request', cursor)}
     <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="${ctx.t.openMenu}" data-open-label="${ctx.t.openMenu}" data-close-label="${ctx.t.closeMenu}"><span></span><span></span></button>
   </div>
 </header>`;
@@ -83,7 +80,7 @@ function mobileMenu(ctx) {
   <div class="mobile-menu-content">
     <nav id="mobile-nav" class="mobile-nav" aria-label="${t.primaryNav}">${navigation(ctx, true)}</nav>
     <div class="mobile-menu-actions">
-      ${request(ctx, t.talk, 'button-primary', { cursorLabel: t.talk })}
+      ${request(t.talk, 'button-primary', { cursorLabel: t.talk })}
       <div class="mobile-language">
         <span>${t.language}</span>
         <div class="mobile-language-links" role="group" aria-label="${t.language}">
@@ -199,7 +196,7 @@ function hero(ctx) {
       <p class="intro">${t.heroIntro}</p>
       <div class="actions">
         <a class="button button-dark" href="${pageLink(ctx, 'services')}" data-cursor-label="${t.seeServices}" data-fill-press>${t.explore}</a>
-        ${request(ctx, t.talkDfs, 'button-outline', { cursorLabel: t.talk })}
+        ${request(t.talkDfs, 'button-outline', { cursorLabel: t.talk })}
       </div>
     </div>
     <a class="scroll-cue" href="#servicii">${t.nav.services}</a>
@@ -247,33 +244,6 @@ function processSection(ctx) {
 </section>`;
 }
 
-function reviewsSection(ctx, standalone = false) {
-  const { t, locale } = ctx;
-  const heading = standalone ? 'h1' : 'h2';
-  const reviewCards = testimonials.map(({ quote, author, photo, role }, index) => `
-    <figure class="review-card" aria-hidden="${index !== 0}">
-      <span class="quote-mark" aria-hidden="true">“</span>
-      <blockquote>${escape(quote[locale] || quote.ro)}</blockquote>
-      <figcaption>
-        <img src="${ctx.base}assets/testimoniale/${photo}" width="56" height="56" loading="lazy" decoding="async" alt="">
-        <span class="review-byline"><strong>${escape(author)}</strong><span>${escape(role[locale] || role.ro)}</span></span>
-      </figcaption>
-    </figure>`).join('');
-  return `<section id="testimoniale" class="testimonials section-gap${standalone ? ' testimonials-page' : ''}" aria-labelledby="reviews-title">
-  <div class="reading-layout reviews-inner">
-    <p class="eyebrow">${t.nav.reviews}</p>
-    <${heading} id="reviews-title">${titleWithAccent(t.reviewsHeading)}</${heading}>
-    <p class="intro">${t.reviewsIntro}</p>
-    <div class="review-stage" data-reviews aria-live="polite">${reviewCards}</div>
-    <div class="review-dots">${testimonials.map((review, index) => `<button type="button" data-review-index="${index}" aria-pressed="${index === 0}" aria-label="${t.reviewSelect} ${index + 1}"></button>`).join('')}</div>
-    <div class="actions">
-      ${request(ctx, t.feedback, 'button-primary', { feedback: true })}
-      ${standalone ? '' : `<a class="text-link" href="${pageLink(ctx, 'reviews')}">${t.reviewsLink}</a>`}
-    </div>
-  </div>
-</section>`;
-}
-
 function contactSection(ctx, service) {
   const { t } = ctx;
   return `<section id="contact" class="contact-band" aria-labelledby="contact-title">
@@ -281,7 +251,7 @@ function contactSection(ctx, service) {
     <p class="eyebrow">${t.contactKicker}</p>
     <h2 id="contact-title">${titleWithAccent(t.contactHeading)}</h2>
     <p class="intro">${t.contactLead}</p>
-    <div class="actions">${request(ctx, service ? t.requestService : t.sendRequest, 'button-light', { service, cursorLabel: t.talk })}<a class="text-link" href="mailto:${contactEmail}">${contactEmail}</a></div>
+    <div class="actions">${request(service ? t.requestService : t.sendRequest, 'button-light', { service, cursorLabel: t.talk })}<a class="text-link" href="mailto:${contactEmail}">${contactEmail}</a></div>
   </div>
 </section>`;
 }
@@ -306,7 +276,6 @@ function home(ctx) {
   </div>
 </section>
 ${processSection(ctx)}
-${reviewsSection(ctx)}
 ${contactSection(ctx)}`;
 }
 
@@ -344,7 +313,7 @@ function servicePage(ctx, service) {
       ${service.features.map(([title, description]) => `<article class="feature"><span class="feature-check" aria-hidden="true">✓</span><div><h3>${title}</h3><p>${description}</p></div></article>`).join('')}
     </div>
   </section>
-  ${request(ctx, t.requestService, 'button-primary', { service })}
+  ${request(t.requestService, 'button-primary', { service })}
 </article>
 <aside class="related reading-layout section-gap" aria-labelledby="related-title">
   <h2 id="related-title">${t.related}</h2>
@@ -373,7 +342,7 @@ function contact(ctx) {
     <p class="eyebrow">${t.contactKicker}</p>
     <h1>${titleWithAccent(t.contactTitle, true)}</h1>
     <p class="intro">${t.contactIntro}</p>
-    <div class="actions">${request(ctx, t.sendRequest, 'button-dark')}<a class="text-link" href="mailto:${contactEmail}">${contactEmail}</a></div>
+    <div class="actions">${request(t.sendRequest, 'button-dark')}<a class="text-link" href="mailto:${contactEmail}">${contactEmail}</a></div>
   </div>
   <aside class="contact-notes">
     <h2>${t.include}</h2>
@@ -392,7 +361,6 @@ export function createPages(versions) {
       { key: 'services', content: catalog, description: t.siteDescription },
       { key: 'about', content: about, description: t.aboutLead },
       { key: 'contact', content: contact, description: t.contactIntro },
-      { key: 'reviews', content: ctx => reviewsSection(ctx, true), description: t.reviewsIntro },
       ...items.map(service => ({
         key: service.key,
         section: 'services',

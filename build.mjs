@@ -2,7 +2,6 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { contactEmail, createPages, processShortcuts } from './pages.mjs';
 import { services } from './services.mjs';
-import { testimonials } from './testimonials.mjs';
 
 const staticOnly = process.argv.includes('--static');
 
@@ -21,11 +20,6 @@ const routes = {
 
 for (const { image } of services) {
   const file = 'assets/' + image.file;
-  routes['/' + file] = [file, 'image/webp'];
-}
-
-for (const { photo } of testimonials) {
-  const file = 'assets/testimoniale/' + photo;
   routes['/' + file] = [file, 'image/webp'];
 }
 
