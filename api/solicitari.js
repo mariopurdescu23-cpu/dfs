@@ -1,3 +1,5 @@
+import nodemailer from 'nodemailer';
+
 const destination = 'info@dfs.com.ro';
 const categories = new Set(['Asistență tehnică', 'Diagnoză', 'Consultanță']);
 const limits = { service: 100, category: 40, name: 100, company: 150, email: 254, phone: 40, message: 2000, website: 200 };
@@ -85,7 +87,13 @@ export default async function handler(request, response) {
   if (data.website || !categories.has(data.category) || !data.name || !data.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
     return response.status(400).json({ error: 'invalid' });
   }
-  if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM) return response.status(503).json({ error: 'email_unconfigured' });
+  const smtpHost = process.env.ZOHO_SMTP_HOST;
+  const smtpUser = process.env.ZOHO_SMTP_USER;
+  const smtpPass = process.env.ZOHO_SMTP_PASS;
+  const smtpPort = Number(process.env.ZOHO_SMTP_PORT || 465);
+  if (!smtpHost || !smtpUser || !smtpPass || ![465, 587].includes(smtpPort)) {
+    return response.status(503).json({ error: 'email_unconfigured' });
+  }
   const requestId = request.headers['idempotency-key'];
   if (typeof requestId !== 'string' || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(requestId)) {
     return response.status(400).json({ error: 'invalid' });
@@ -103,28 +111,32 @@ export default async function handler(request, response) {
   ].join('\n');
 
   try {
-    const result = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-        'Content-Type': 'application/json',
-        'Idempotency-Key': requestId,
-      },
-      body: JSON.stringify({
-        from: process.env.RESEND_FROM,
-        to: [destination],
-        reply_to: data.email,
-        subject: `Solicitare nouă DFS — ${data.category}`,
-        text,
-        html: requestEmailHtml(data, origin),
-      }),
-      signal: AbortSignal.timeout(10000),
+    const transporter = nodemailer.createTransport({
+      host: smtpHost,
+      port: smtpPort,
+      secure: smtpPort === 465,
+      requireTLS: smtpPort === 587,
+      auth: { user: smtpUser, pass: smtpPass },
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 10000,
     });
-    if (!result.ok) return response.status(502).json({ error: 'email_delivery' });
-    const receipt = await result.json();
-    if (typeof receipt?.id !== 'string' || !receipt.id) return response.status(502).json({ error: 'email_delivery' });
+    await transporter.sendMail({
+      from: { name: 'Deep Foundation Services', address: smtpUser },
+      to: destination,
+      replyTo: data.email,
+      subject: `Solicitare nouă DFS — ${data.category}`,
+      text,
+      html: requestEmailHtml(data, origin),
+      headers: { 'X-Form-Request-ID': requestId },
+    });
     return response.status(200).json({ ok: true });
-  } catch {
+  } catch (error) {
+    console.error('Zoho SMTP delivery failed', {
+      code: error?.code,
+      responseCode: error?.responseCode,
+      command: error?.command,
+    });
     return response.status(502).json({ error: 'email_delivery' });
   }
 }
