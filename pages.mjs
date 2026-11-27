@@ -68,16 +68,31 @@ function header(ctx) {
   const cursor = { cursorLabel: talk };
   return `<header class="site-header">
   ${brand(ctx)}
-  <div id="site-menu" class="site-menu">
-    <nav id="principal" class="site-nav" aria-label="${ctx.t.primaryNav}">${navigation(ctx, true)}</nav>
-    ${request(ctx, talk, 'button-primary mobile-request', cursor)}
-  </div>
+  <nav id="principal" class="site-nav" aria-label="${ctx.t.primaryNav}">${navigation(ctx, true)}</nav>
   <div class="header-actions">
     ${languageSwitch(ctx)}
     ${request(ctx, talk, 'button-primary desktop-request', cursor)}
-    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="${ctx.t.openMenu}" data-open-label="${ctx.t.openMenu}" data-close-label="${ctx.t.closeMenu}"><span></span><span></span></button>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="${ctx.t.openMenu}" data-open-label="${ctx.t.openMenu}" data-close-label="${ctx.t.closeMenu}"><span></span><span></span></button>
   </div>
 </header>`;
+}
+
+function mobileMenu(ctx) {
+  const { t } = ctx;
+  return `<div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+  <div class="mobile-menu-content">
+    <nav id="mobile-nav" class="mobile-nav" aria-label="${t.primaryNav}">${navigation(ctx, true)}</nav>
+    <div class="mobile-menu-actions">
+      ${request(ctx, t.talk, 'button-primary', { cursorLabel: t.talk })}
+      <div class="mobile-language">
+        <span>${t.language}</span>
+        <div class="mobile-language-links" role="group" aria-label="${t.language}">
+          ${languages.map(locale => `<a lang="${locale}" hreflang="${locale}" href="${pageLink(ctx, ctx.key, locale)}" aria-label="${locales[locale]}"${ctx.locale === locale ? ' aria-current="true"' : ''}>${locale.toUpperCase()}</a>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`;
 }
 
 function footer(ctx) {
@@ -133,6 +148,7 @@ function documentHtml(ctx, title, description, content, versions) {
 <body>
   <a class="skip-link" href="#continut">${t.skip}</a>
   ${header(ctx)}
+  ${mobileMenu(ctx)}
   <main id="continut" tabindex="-1">
     ${content(ctx)}
   </main>
@@ -192,14 +208,16 @@ function hero(ctx) {
 
 function panel(ctx, service, index) {
   const { t } = ctx;
-  return `<article class="service-panel">
-  <div class="panel-copy">
-    <p class="eyebrow panel-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</p>
-    <h3>${service.title}</h3>
-    <p>${service.description}</p>
-    <a class="button button-outline" href="${pageLink(ctx, service.key)}" data-cursor-label="${t.details}">${t.viewService}<span class="visually-hidden"> — ${service.title}</span></a>
+  return `<article class="service-layer">
+  <div class="service-panel">
+    <div class="panel-copy">
+      <p class="eyebrow panel-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</p>
+      <h3>${service.title}</h3>
+      <p>${service.description}</p>
+      <a class="button button-outline" href="${pageLink(ctx, service.key)}" data-cursor-label="${t.details}">${t.viewService}<span class="visually-hidden"> — ${service.title}</span></a>
+    </div>
+    <figure class="panel-image">${photo(ctx, service.image)}</figure>
   </div>
-  <figure class="panel-image">${photo(ctx, service.image)}</figure>
 </article>`;
 }
 
@@ -232,7 +250,7 @@ function reviewsSection(ctx, standalone = false) {
   const { t, locale } = ctx;
   const heading = standalone ? 'h1' : 'h2';
   const reviewCards = testimonials.map(({ quote, author, photo, role }, index) => `
-    <figure class="review-card"${index ? ' hidden' : ''}>
+    <figure class="review-card" aria-hidden="${index !== 0}">
       <span class="quote-mark" aria-hidden="true">“</span>
       <blockquote>${escape(quote[locale] || quote.ro)}</blockquote>
       <figcaption>

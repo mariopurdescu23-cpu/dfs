@@ -12,8 +12,8 @@ export const services = [
     ],
   },
   {
-    slug: 'diagnoza', title: 'Diagnoză', category: 'Diagnoză',
-    image: { file: 'servicii/diagnoza.webp', alt: 'Ilustrație cu un tehnician folosind un laptop de diagnoză la tabloul de comandă al utilajului' },
+    slug: 'diagnoza', title: 'Troubleshoot', category: 'Diagnoză',
+    image: { file: 'servicii/tablou-electric.webp', alt: 'Imagine cu un tehnician care repară tabloul electric al unui utilaj de foraj' },
     intro: 'Localizarea cauzei unei defecțiuni, pornind de la simptomele observate în exploatare.',
     description: 'Identificarea defecțiunilor electrice, electronice, hidraulice și mecanice.',
     features: [

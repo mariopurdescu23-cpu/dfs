@@ -41,10 +41,10 @@ dialog.addEventListener('click', (event) => {
   if (event.target === dialog) dialog.close();
 });
 
-function requestText(data) {
+function requestText(data, category) {
   return [
     `Serviciu: ${data.service || 'Solicitare generală'}`,
-    `Categorie: ${data.category}`,
+    `Categorie: ${category}`,
     `Nume: ${data.name}`,
     `Companie: ${data.company || '—'}`,
     `E-mail: ${data.email}`,
@@ -59,9 +59,10 @@ form.addEventListener('submit', (event) => {
   const data = Object.fromEntries(new FormData(form));
   Object.keys(data).forEach((key) => { data[key] = data[key].trim(); });
   data.service = selectedService;
-  const body = requestText(data);
+  const category = categoryField.selectedOptions[0].textContent;
+  const body = requestText(data, category);
   const subject = form.dataset.subject + ' — ' + (selectedService === 'Feedback' ?
-    serviceLabel.textContent : categoryField.selectedOptions[0].textContent);
+    serviceLabel.textContent : category);
   fallbackLink.href = `${fallbackAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   fallbackLink.hidden = false;
   formStatus.textContent = form.dataset.emailReady;
@@ -76,18 +77,29 @@ form.addEventListener('input', () => {
 
 const header = document.querySelector('.site-header');
 const menuToggle = header.querySelector('.menu-toggle');
-const navigation = header.querySelector('.site-nav');
+const menu = document.querySelector('#mobile-menu');
+const menuFirstLink = menu.querySelector('.mobile-nav a');
+const pageContent = document.querySelectorAll('.skip-link, main, .site-footer');
 const languageSwitch = header.querySelector('.language-switch');
 const languageToggle = languageSwitch.querySelector('.language-trigger');
 const languageOptions = languageSwitch.querySelector('.language-options');
 const mobile = matchMedia('(max-width: 880px)');
-header.dataset.menuReady = '';
 let languagePinned = false;
 
-function setMenu(open) {
-  header.toggleAttribute('data-menu-open', open);
+function setMenu(open, restoreFocus = false) {
+  if (menu.hasAttribute('data-open') === open) return;
+  if (restoreFocus) menuToggle.focus({ preventScroll: true });
+  menu.toggleAttribute('data-open', open);
+  menu.inert = !open;
+  menu.setAttribute('aria-hidden', String(!open));
+  document.documentElement.classList.toggle('mobile-menu-open', open);
+  for (const element of pageContent) element.inert = open;
   menuToggle.setAttribute('aria-expanded', String(open));
   menuToggle.setAttribute('aria-label', open ? menuToggle.dataset.closeLabel : menuToggle.dataset.openLabel);
+  if (open) {
+    menu.scrollTop = 0;
+    menuFirstLink.focus({ preventScroll: true });
+  }
 }
 
 function setLanguage(open) {
@@ -98,33 +110,36 @@ function setLanguage(open) {
 }
 
 menuToggle.addEventListener('click', () => {
-  const open = !header.hasAttribute('data-menu-open');
+  const open = !menu.hasAttribute('data-open');
   setLanguage(false);
-  setMenu(open);
-  if (open) navigation.querySelector('a').focus();
+  setMenu(open, !open);
 });
 
-navigation.addEventListener('click', (event) => {
+menu.addEventListener('click', (event) => {
   if (event.target.closest('a')) setMenu(false);
 });
 
-header.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !languageOptions.hidden) {
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || dialog.open) return;
+  if (!languageOptions.hidden) {
     setLanguage(false);
     languageToggle.focus();
-    return;
-  }
-  if (event.key === 'Escape' && header.hasAttribute('data-menu-open')) {
-    setMenu(false);
-    menuToggle.focus();
+  } else if (menu.hasAttribute('data-open')) {
+    event.preventDefault();
+    setMenu(false, true);
   }
 });
 
-header.addEventListener('focusout', (event) => {
-  if (!dialog.open && !header.contains(event.relatedTarget)) setMenu(false);
+mobile.addEventListener('change', () => {
+  const menuFocused = menu.contains(document.activeElement) || document.activeElement === menuToggle;
+  setMenu(false);
+  setLanguage(false);
+  if (menuFocused && !mobile.matches) header.querySelector('.site-nav a').focus({ preventScroll: true });
 });
 
-mobile.addEventListener('change', () => setMenu(false));
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) setMenu(false);
+});
 
 languageToggle.addEventListener('click', () => {
   if (languagePinned) {
@@ -162,8 +177,38 @@ if (location.protocol !== 'file:' && !navigator.connection?.saveData) {
 
   header.addEventListener('pointerover', warmNavigation, { passive: true });
   header.addEventListener('focusin', warmNavigation);
+  menu.addEventListener('pointerover', warmNavigation, { passive: true });
+  menu.addEventListener('focusin', warmNavigation);
 }
 
+const stack = document.querySelector('.service-stack');
+if (stack) {
+  const layers = Array.from(stack.children);
+  const stacked = matchMedia('(min-height: 580px) and (prefers-reduced-motion: no-preference)');
+  let frame = 0;
+
+  function scheduleStackUpdate() {
+    if (frame || !stacked.matches) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const positions = layers.map(layer => layer.getBoundingClientRect());
+      for (const [index, rect] of positions.slice(0, -1).entries()) {
+        const distance = positions[index + 1].top - rect.top;
+        const covered = Math.max(0, Math.min(1, 1 - distance / rect.height)).toFixed(3);
+        const panel = layers[index].firstElementChild;
+        if (panel.style.getPropertyValue('--covered') !== covered) panel.style.setProperty('--covered', covered);
+      }
+    });
+  }
+
+  window.addEventListener('scroll', scheduleStackUpdate, { passive: true });
+  window.addEventListener('resize', scheduleStackUpdate);
+  stacked.addEventListener('change', scheduleStackUpdate);
+  new ResizeObserver(scheduleStackUpdate).observe(stack);
+  scheduleStackUpdate();
+}
+
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 for (const stage of document.querySelectorAll('[data-reviews]')) {
   const reviews = Array.from(stage.querySelectorAll('.review-card'));
   if (reviews.length < 2) continue;
@@ -171,14 +216,30 @@ for (const stage of document.querySelectorAll('[data-reviews]')) {
   const controls = Array.from(section.querySelectorAll('[data-review-index]'));
   let current = 0;
   let touchStart;
+  let outgoingAnimation;
 
-  function showReview(index) {
-    if (index === current) return;
-    reviews[current].hidden = true;
+  async function showReview(index) {
+    if (index === current || outgoingAnimation) return;
+    if (!reduceMotion.matches) {
+      outgoingAnimation = reviews[current].animate([
+        { opacity: 1, transform: 'translateY(0) scale(1)' },
+        { opacity: 0, transform: 'translateY(10px) scale(.98)' },
+      ], { duration: 400, easing: 'ease-in-out', fill: 'forwards' });
+      await outgoingAnimation.finished;
+    }
+    reviews[current].setAttribute('aria-hidden', 'true');
+    outgoingAnimation?.cancel();
+    outgoingAnimation = null;
     controls[current].setAttribute('aria-pressed', 'false');
     current = index;
-    reviews[current].hidden = false;
+    reviews[current].setAttribute('aria-hidden', 'false');
     controls[current].setAttribute('aria-pressed', 'true');
+    if (!reduceMotion.matches) {
+      reviews[current].animate([
+        { opacity: 0, transform: 'translateY(-10px) scale(.98)' },
+        { opacity: 1, transform: 'translateY(0) scale(1)' },
+      ], { duration: 600, easing: 'ease-out' });
+    }
   }
 
   function adjacent(direction) {

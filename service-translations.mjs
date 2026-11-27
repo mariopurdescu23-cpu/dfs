@@ -32,7 +32,7 @@ const translations = {
       "Diagnostics",
       "Identification of electrical, electronic, hydraulic and mechanical faults.",
       "Finding the cause of a fault based on the symptoms seen in operation.",
-      "Illustration of a technician using a diagnostic laptop at a rig’s control cabinet",
+      "Image of a technician repairing the electrical control panel of a drilling rig",
       [
         [
           "Electrical systems",
@@ -210,7 +210,7 @@ const translations = {
       "Diagnóstico",
       "Identificación de averías eléctricas, electrónicas, hidráulicas y mecánicas.",
       "Localización de la causa de una avería a partir de los síntomas observados durante el funcionamiento.",
-      "Ilustración de un técnico usando un portátil de diagnóstico junto al cuadro de control",
+      "Imagen de un técnico reparando el cuadro eléctrico de una perforadora",
       [
         [
           "Sistemas eléctricos",

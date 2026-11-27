@@ -37,7 +37,7 @@ export const testimonials = [
       "es": "Ingeniero mecánico"
     },
     "quote": {
-      "ro": "Diagnoza a pornit de la simptomele pe care le vedeam zilnic. La final, știam ce provoca pierderea de presiune și ce componentă trebuia schimbată.",
+      "ro": "Verificările au pornit de la simptomele pe care le vedeam zilnic. La final, știam ce provoca pierderea de presiune și ce componentă trebuia schimbată.",
       "en": "The diagnosis started with the symptoms we saw every day. In the end, we knew what was causing the pressure loss and which part needed replacing.",
       "es": "El diagnóstico partió de los síntomas que veíamos a diario. Al final sabíamos qué causaba la pérdida de presión y qué componente había que cambiar."
     }
