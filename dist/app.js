@@ -11,7 +11,6 @@ const feedbackGuide = dialog.querySelector('.feedback-guide');
 const fallbackLink = document.querySelector('#email-fallback');
 const formStatus = document.querySelector('#form-status');
 const fallbackAddress = fallbackLink.getAttribute('href');
-const focusDialogTitle = matchMedia('(pointer: coarse), (max-height: 520px)');
 let selectedService = '';
 
 function openRequest(trigger) {
@@ -19,6 +18,7 @@ function openRequest(trigger) {
   const feedback = trigger.hasAttribute('data-feedback');
   selectedService = trigger.dataset.service || '';
   serviceLabel.textContent = trigger.dataset.serviceLabel || form.dataset.contact;
+  serviceLabel.hidden = feedback;
   categoryField.value = trigger.dataset.category || 'Consultanță';
   categoryGroup.hidden = feedback;
   requestGuide.hidden = feedback;
@@ -29,8 +29,7 @@ function openRequest(trigger) {
   fallbackLink.hidden = true;
   dialog.showModal();
   dialogContent.scrollTop = 0;
-  const focusTarget = focusDialogTitle.matches ? requestTitle : form.elements.name;
-  focusTarget.focus({ preventScroll: true });
+  requestTitle.focus({ preventScroll: true });
 }
 
 for (const trigger of document.querySelectorAll('[data-request]')) {
